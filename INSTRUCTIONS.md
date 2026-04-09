@@ -32,7 +32,6 @@ The final result should feel somewhere between an instrument, an installation, a
 ### Fastest Option
 
 - **p5.js** for visuals and interaction
-- **Tone.js** for audio
 - **HTML / CSS / JavaScript** for the structure
 
 ### Optional Add-on
@@ -271,7 +270,6 @@ If MediaPipe is used:
 
 ### Phase 5 — Audio Layer
 
-- Start Tone.js after click
 - Add drone, filter, reverb, and basic mapping
 
 ### Phase 6 — Polish

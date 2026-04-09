@@ -61,5 +61,4 @@ The goal is to keep the center alive for as long as possible.
 ## Built With
 
 - p5.js
-- Tone.js
 - HTML, CSS, and JavaScript
