@@ -14,9 +14,23 @@
     <div id="startOverlay" class="overlay">
       <div class="overlay-content">
         <h1>Breath of Light</h1>
-        <p>An interactive audiovisual experience</p>
-        <p class="instructions">Interact with sound, touch, and movement</p>
+        <p>Guide the swarm. Defend the core.</p>
+        <p class="instructions">
+          Pull particles into enemy blobs with your cursor and get loud to hit
+          harder.
+        </p>
         <button id="startBtn" class="start-btn">Click to Start</button>
+      </div>
+    </div>
+
+    <div id="endOverlay" class="overlay hidden">
+      <div class="overlay-content">
+        <p id="endLabel">Core Collapsed</p>
+        <h2 id="finalScore">Score 0</h2>
+        <p id="endSummary" class="instructions">
+          Enemy blobs reached the center. Pull the swarm tighter and speak up.
+        </p>
+        <button id="replayBtn" class="start-btn">Replay</button>
       </div>
     </div>
 
@@ -25,8 +39,27 @@
       <span id="micStatus" class="status">Off</span>
     </div>
 
+    <div id="gameHud" class="hud hidden">
+      <div class="hud-card">
+        <span class="hud-label">Score</span>
+        <strong id="scoreValue" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Core</span>
+        <strong id="coreValue" class="hud-value">100%</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Blobs</span>
+        <strong id="enemyValue" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Mic Power</span>
+        <strong id="powerValue" class="hud-value">0%</strong>
+      </div>
+    </div>
+
     <div id="info" class="info hidden">
-      <p>🖱️ Move mouse • 📱 Touch to interact • 🎙️ Microphone on</p>
+      <p>Move to aim the swarm. Speak louder to melt blobs faster.</p>
     </div>
 
     <script src="js/inputController.js"></script>

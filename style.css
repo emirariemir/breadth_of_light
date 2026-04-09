@@ -15,6 +15,13 @@ body {
   color: #f5faff;
 }
 
+:root {
+  --panel-bg: rgba(8, 28, 48, 0.82);
+  --panel-border: rgba(94, 176, 255, 0.55);
+  --panel-text: #d9f2ff;
+  --panel-accent: #8fd0ff;
+}
+
 button,
 input,
 textarea,
@@ -63,6 +70,15 @@ select {
   letter-spacing: 0.16em;
   margin-bottom: 1rem;
   color: #dff5ff;
+  text-transform: uppercase;
+}
+
+.overlay-content h2 {
+  font-size: 2.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  margin: 1rem 0;
+  color: #f5faff;
   text-transform: uppercase;
 }
 
@@ -169,6 +185,46 @@ select {
   opacity: 0.7;
 }
 
+.hud {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.hud.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-card {
+  min-width: 120px;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel-bg);
+  box-shadow: 0 0 18px rgba(0, 153, 255, 0.12);
+}
+
+.hud-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(217, 242, 255, 0.65);
+}
+
+.hud-value {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--panel-text);
+}
+
 /* Info */
 .info {
   position: fixed;
@@ -185,6 +241,43 @@ select {
 .info.hidden {
   opacity: 0;
   pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .overlay-content {
+    width: min(90vw, 420px);
+    padding: 0 1rem;
+  }
+
+  .overlay-content h1 {
+    font-size: 2.4rem;
+  }
+
+  .overlay-content h2 {
+    font-size: 2rem;
+  }
+
+  .controls {
+    top: auto;
+    right: 16px;
+    bottom: 72px;
+  }
+
+  .hud {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-card {
+    min-width: 0;
+  }
+
+  .info {
+    width: min(88vw, 420px);
+    bottom: 18px;
+  }
 }
 
 /* Scrollbar styling (if needed) */

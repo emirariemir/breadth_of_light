@@ -1,19 +1,19 @@
 # Breath of Light
 
-An interactive audiovisual experience that explores how sound, movement, and touch can shape a digital environment in real time.
+An interactive audiovisual game where sound, movement, and touch control a living particle swarm in real time.
 
 ## Overview
 
-**Breath of Light** is a browser-based digital artwork combining abstract glowing visuals with ambient reactive audio. The piece responds to microphone input, mouse/touch interaction, and movement to create an intimate, meditative experience.
+**Breath of Light** is a browser-based particle defense game. Enemy blobs drift in from the edges toward the center core, and the player uses the cursor to pull the swarm into them while microphone loudness boosts damage output.
 
 ## Features
 
-- ✨ Fullscreen particle-based visuals with glow effects
-- 🎙️ Real-time microphone reactivity
-- 🖱️ Mouse and touch interaction with cursor-following particle motion
-- 🎵 Ambient reactive audio (Tone.js)
-- 🎨 Smooth color and motion transitions
-- 📱 Responsive design for desktop browsers
+- ✨ Fullscreen particle combat with glow effects
+- 🎙️ Microphone-reactive damage boost
+- 🖱️ Mouse and touch targeting for steering the swarm
+- 👾 Random enemy blob spawns and escalating pressure
+- 🏆 Score tracking, core health, and replay flow
+- 📱 Responsive HUD for desktop and mobile browsers
 
 ## How to Use
 
@@ -22,19 +22,21 @@ An interactive audiovisual experience that explores how sound, movement, and tou
 1. Open `index.html` in a modern web browser
 2. Click the "Click to Start" button
 3. Grant microphone permissions when prompted
-4. Move your mouse and speak to interact
+4. Move your mouse and get loud to defend the core
 
 ### Interaction Methods
 
-- **Mouse/Touch**: Move your pointer to steer the particle swarm across the screen
-- **Microphone**: Speak or make noise to increase brightness, particle size, and audio intensity
-- **Movement + Loudness**: Louder input gives the particles more lift and momentum as they follow your cursor
+- **Mouse/Touch**: Move your pointer onto enemy blobs to pull the swarm into them
+- **Microphone**: Speak or make noise to make particle strikes deal more damage
+- **Center Core**: Keep enemy blobs from reaching the glowing center
 
 ### Controls
 
+- **HUD** (top-left): Live score, core health, blob count, and mic power
 - **🎙️ Microphone Button** (top-right): Toggle microphone on/off
 - **M Key**: Quick toggle for microphone
-- **Click to Start Button**: Activate the experience
+- **R Key**: Replay after the core collapses
+- **Click to Start / Replay Buttons**: Start or restart a run
 
 ## Technical Details
 
