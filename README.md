@@ -44,7 +44,7 @@ The project is intentionally direct. Breath becomes light. Voice becomes force. 
 
 ## How to Run It
 
-1. Open `index.html` in a modern browser.
+1. Open `https://emirariemir.github.io/breadth_of_light/` in a modern browser.
 2. Click the start button.
 3. Allow microphone access.
 4. Move the cursor toward enemy blobs.
