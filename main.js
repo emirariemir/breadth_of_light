@@ -12,6 +12,7 @@ let startOverlay, infoBox, controlsBox;
 function setup() {
   // Create fullscreen canvas
   createCanvas(windowWidth, windowHeight);
+  textFont("monospace");
 
   // Initialize visual system after canvas is created
   visualSystem.init();
