@@ -27,3 +27,6 @@ Thumbs.db
 *.tmp
 *.log
 .env.local
+
+# Local-only project notes
+INSTRUCTIONS.md
