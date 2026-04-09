@@ -1,200 +1,65 @@
 # Breath of Light
 
-An interactive audiovisual game where sound, movement, and touch control a living particle swarm in real time.
+**Breath of Light** is a browser-based interactive game built around voice, breath, and cursor movement. The player guides a glowing swarm toward incoming blobs, while microphone input increases the swarm's strength. The louder and steadier the vocal or breath output, the more effectively the player can defend the center.
 
-## Overview
+This project began as a personal challenge and grew into a small digital media piece. It was inspired by a conversation with a friend who smokes, and by my curiosity about whether an interactive system could make differences in vocal control and breath support feel visible through play.
 
-**Breath of Light** is a browser-based particle defense game. Enemy blobs drift in from the edges toward the center core, and the player uses the cursor to pull the swarm into them while microphone loudness boosts damage output.
+## What This Project Is
 
-## Features
+At its core, **Breath of Light** sits somewhere between a game, an audiovisual experiment, and an interactive artwork. It uses the body as part of the control system:
 
-- ✨ Fullscreen particle combat with glow effects
-- 🎙️ Microphone-reactive damage boost
-- 🖱️ Mouse and touch targeting for steering the swarm
-- 👾 Random enemy blob spawns and escalating pressure
-- 🏆 Score tracking, core health, and replay flow
-- 📱 Responsive HUD for desktop and mobile browsers
+- the cursor directs attention and movement
+- the voice or breath powers the action
+- the screen responds with light, motion, pressure, and feedback
 
-## How to Use
+Rather than treating input as a simple button press, the project asks the player to perform. It turns vocal intensity and physical control into something playable and immediate.
 
-### Starting the Experience
+## Why I Made It
 
-1. Open `index.html` in a modern web browser
-2. Click the "Click to Start" button
-3. Grant microphone permissions when prompted
-4. Move your mouse and get loud to defend the core
+The original idea was informal and personal: I wanted to create a kind of playful "smoker's test" for my friend. Not a scientific test, and not a medical tool, but an interactive challenge that could reveal how breath, stamina, and vocal output affect performance.
 
-### Interaction Methods
+That concept made the project interesting to me as a digital media work. Instead of presenting a message about the body in a static way, I wanted to build a system where the body becomes part of the interface. The player does not just watch the piece. They activate it, struggle with it, and feel its limits in real time.
 
-- **Mouse/Touch**: Move your pointer onto enemy blobs to pull the swarm into them
-- **Microphone**: Speak or make noise to make particle strikes deal more damage
-- **Center Core**: Keep enemy blobs from reaching the glowing center
+## How It Turned Out
 
-### Controls
+What started as an abstract audiovisual idea became a much more game-like experience.
 
-- **HUD** (top-left): Live score, core health, blob count, and mic power
-- **🎙️ Microphone Button** (top-right): Toggle microphone on/off
-- **M Key**: Quick toggle for microphone
-- **R Key**: Replay after the core collapses
-- **Click to Start / Replay Buttons**: Start or restart a run
+Enemy blobs slowly move toward a central core. The player uses the cursor to pull a particle swarm toward those threats, and microphone input boosts the damage the swarm can do. This creates a two-part interaction:
 
-## Technical Details
+- aiming and positioning with the cursor
+- sustaining power with the voice or breath
 
-### Technology Stack
+That combination gave the project a clear tension. It is not enough to move well, and it is not enough to be loud. The player has to coordinate both. As a result, the piece became more competitive, more readable, and more physically expressive than a purely atmospheric visual experiment.
 
-- **p5.js** - Visual rendering and animation
-- **Tone.js** - Web audio synthesis and effects
-- **Vanilla JavaScript** - Core logic and input handling
-- **HTML/CSS** - Markup and styling
+## Experience and Meaning
 
-### Project Structure
+**Breath of Light** explores a few ideas that matter to me as a creative project:
 
-```
-/project-root
-├── index.html              # Main HTML file
-├── style.css               # Styling
-├── main.js                 # Main orchestration
-├── INSTRUCTIONS.md         # Project specifications
-├── README.md               # This file
-└── /js
-    ├── visualSystem.js     # Particle system and rendering
-    ├── audioSystem.js      # Tone.js audio synthesis
-    └── inputController.js  # Input handling (mic, pointer, etc)
-```
+- how physical effort can become a game mechanic
+- how sound can be used as performance, not just audio input
+- how a personal story can become an interactive system
+- how digital media can translate invisible bodily actions into visible feedback
 
-### Audio System
+The project is intentionally direct. Breath becomes light. Voice becomes force. Fatigue becomes part of the play experience.
 
-The audio layer consists of:
+## How to Run It
 
-- Synth drone with harmonic partials
-- Noise texture layer
-- Low-pass filter for tonal control
-- Reverb for spatial effect
+1. Open `index.html` in a modern browser.
+2. Click the start button.
+3. Allow microphone access.
+4. Move the cursor toward enemy blobs.
+5. Speak, project your voice, or breathe out to strengthen the swarm.
 
-**Mappings:**
+The goal is to keep the center alive for as long as possible.
 
-- Microphone loudness → Synth pitch, volume, and sustain
-- Mouse X → Filter frequency (horizontal control)
-- Mouse Y → Reverb wetness (vertical control)
-- Movement speed → Transient accents
+## Project Notes
 
-### Visual System
+- Best experienced on a desktop or laptop with a microphone.
+- Headphones help, but they are optional.
+- The piece is designed as an expressive challenge, not a scientific measurement tool.
 
-The visual system features:
+## Built With
 
-- 180+ dynamic particles with individual physics
-- Perlin noise-based drift
-- Glow and transparency effects
-- Connecting lines between nearby particles
-- Color shifts based on pointer position
-- Trail effect for motion sense
-
-**Mappings:**
-
-- Microphone loudness → Particle size and brightness
-- Mouse position → Particle steering and flock direction
-- Microphone loudness + movement → Stronger lift, spread, and follow energy
-- Particle velocity → Visual feedback
-
-## Browser Compatibility
-
-Works best in:
-
-- Chrome/Chromium (latest)
-- Firefox (latest)
-- Safari (latest with webkit prefixes)
-- Edge (latest)
-
-**Requirements:**
-
-- WebGL support for p5.js
-- Web Audio API
-- getUserMedia support (for microphone)
-- ES6 JavaScript support
-
-## Running Locally
-
-### Option 1: Simple HTTP Server
-
-```bash
-# Python 3
-python -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
-
-# Node.js (if you have http-server installed)
-http-server
-```
-
-Then open `http://localhost:8000` in your browser.
-
-### Option 2: VS Code Live Server
-
-1. Install the "Live Server" extension in VS Code
-2. Right-click on `index.html`
-3. Select "Open with Live Server"
-
-## Performance Tips
-
-- Use the latest browser version for best performance
-- Close other browser tabs for smoother animation
-- Use headphones for better audio experience
-- Test on devices with at least 2GHz processor and 2GB RAM for smooth 60 FPS
-
-## Troubleshooting
-
-### Canvas not displaying
-
-- Check if p5.js library is loading (check browser console)
-- Ensure browser supports WebGL
-
-### No sound
-
-- Check if Tone.js loaded correctly
-- Grant audio permissions in browser settings
-- Ensure system volume is not muted
-
-### Microphone not working
-
-- Grant microphone permissions when prompted
-- Check system audio input settings
-- Try toggling microphone off/on with the control button
-
-### Laggy performance
-
-- Reduce browser tab count
-- Check CPU/memory usage
-- Lower system resolution or close other applications
-
-## Creative Notes
-
-The piece emphasizes atmosphere over complexity:
-
-- Limited color palette (cyan, violet, deep navy)
-- Smooth, organic motion
-- Subtle audio design
-- Minimal UI to maintain immersion
-
-The goal is to create an intimate experience that feels responsive and expressive rather than technical or mechanical.
-
-## Future Enhancements
-
-- Hand gesture recognition (MediaPipe)
-- Preset visualization modes
-- Screenshot/export functionality
-- Mobile touch optimization
-- Recording session playback
-- Collaborative multi-user version
-
-## License
-
-Created as part of a Digital Media portfolio project.
-
-## Author
-
-Created: April 2026
-
----
-
-**Enjoy exploring Breath of Light!** 🌬️✨
+- p5.js
+- Tone.js
+- HTML, CSS, and JavaScript
