@@ -57,8 +57,7 @@ async function startExperience() {
   infoBox.classList.remove("hidden");
   controlsBox.classList.remove("hidden");
 
-  // Initialize audio
-  await Tone.start();
+  // Keep the experience silent while preserving mic-driven visuals.
   await audioSystem.initialize();
 
   // Request microphone
