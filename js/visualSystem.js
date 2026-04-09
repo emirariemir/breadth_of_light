@@ -1,0 +1,190 @@
+/**
+ * Visual System
+ * Particle-based reactive visuals
+ */
+
+class Particle {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.vx = random(-0.5, 0.5);
+    this.vy = random(-0.5, 0.5);
+    this.size = random(1, 3);
+    this.maxSize = this.size * 8;
+    this.opacity = random(80, 200);
+    this.maxOpacity = this.opacity * 2;
+    this.hue = random(200, 270); // cyan to violet
+    this.angle = random(TWO_PI);
+    this.noiseOffset = random(1000);
+    this.age = 0;
+    this.life = random(3, 8); // seconds
+  }
+
+  update(globalParams) {
+    const { amp, pointerX, pointerY, pointerVelocity, isPressed } =
+      globalParams;
+
+    // Base drift using perlin noise
+    this.vx +=
+      (noise(this.x * 0.001, this.age * 0.01, this.noiseOffset) - 0.5) * 0.1;
+    this.vy +=
+      (noise(this.y * 0.001, this.age * 0.01, this.noiseOffset + 100) - 0.5) *
+      0.1;
+
+    // Pointer influence
+    const dx = pointerX - this.x;
+    const dy = pointerY - this.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    const maxDist = 300;
+
+    if (distance > 0 && distance < maxDist) {
+      const force = (1 - distance / maxDist) * (isPressed ? -0.3 : 0.2);
+      this.vx += (dx / distance) * force * pointerVelocity * 0.02;
+      this.vy += (dy / distance) * force * pointerVelocity * 0.02;
+
+      // Color shift toward pointer
+      this.hue += ((pointerX / width) * 60 - this.hue) * 0.05;
+    }
+
+    // Microphone influence
+    this.maxSize = 2 + amp * 6;
+    this.maxOpacity = 100 + amp * 150;
+    this.vy -= amp * 0.15; // rise with sound
+
+    // Damping
+    this.vx *= 0.98;
+    this.vy *= 0.98;
+
+    // Position update
+    this.x += this.vx;
+    this.y += this.vy;
+
+    // Boundaries with wrapping
+    if (this.x < -50) this.x = width + 50;
+    if (this.x > width + 50) this.x = -50;
+    if (this.y < -50) this.y = height + 50;
+    if (this.y > height + 50) this.y = -50;
+
+    // Age and size transition
+    this.age += deltaTime / 1000;
+    const lifeFraction = this.age / this.life;
+
+    if (lifeFraction > 0.8) {
+      this.opacity *= 0.94; // fade out
+    }
+
+    // Current size based on microphone
+    this.size = this.maxSize * (0.5 + 0.5 * sin(this.age * 3));
+  }
+
+  display() {
+    push();
+
+    // Set color with glow
+    colorMode(HSB, 360, 100, 100, 255);
+    fill(this.hue, 80, 90, this.opacity);
+    stroke(this.hue, 100, 100, this.opacity * 0.5);
+    strokeWeight(0.5);
+
+    // Draw particle with glow effect
+    for (let i = this.size * 3; i > 0; i -= this.size * 0.3) {
+      fill(this.hue, 80, 90, this.opacity * (1 - i / (this.size * 3)) * 0.3);
+      circle(this.x, this.y, i);
+    }
+
+    circle(this.x, this.y, this.size);
+    pop();
+  }
+
+  isAlive() {
+    return this.age < this.life;
+  }
+}
+
+class VisualSystem {
+  constructor() {
+    this.particles = [];
+    this.particleCount = 180;
+    this.trailAlpha = 15;
+    this.time = 0;
+    this.initialized = false;
+  }
+
+  init() {
+    if (this.initialized) return;
+    // Initialize particles after canvas is created
+    for (let i = 0; i < this.particleCount; i++) {
+      this.particles.push(new Particle(random(width), random(height)));
+    }
+    this.initialized = true;
+  }
+
+  update(globalParams) {
+    const { amp } = globalParams;
+
+    // Update existing particles
+    for (let particle of this.particles) {
+      particle.update(globalParams);
+    }
+
+    // Remove dead particles
+    this.particles = this.particles.filter((p) => p.isAlive());
+
+    // Add new particles based on activity
+    const newParticleCount = max(5, floor(amp * 15));
+    for (let i = 0; i < newParticleCount; i++) {
+      if (this.particles.length < this.particleCount * 1.5) {
+        const angle = random(TWO_PI);
+        const distance = random(50, 200);
+        const x = width / 2 + cos(angle) * distance;
+        const y = height / 2 + sin(angle) * distance;
+        this.particles.push(new Particle(x, y));
+      }
+    }
+
+    this.time += deltaTime / 1000;
+  }
+
+  display(globalParams) {
+    const { amp, pointerX, pointerY } = globalParams;
+
+    // Fade background instead of clearing
+    background(0, 0, 0, this.trailAlpha);
+
+    // Draw flow field visualization (subtle)
+    this.drawFlowField(pointerX, pointerY, amp);
+
+    // Draw all particles
+    for (let particle of this.particles) {
+      particle.display();
+    }
+  }
+
+  drawFlowField(pointerX, pointerY, amp) {
+    push();
+
+    // Draw subtle connecting lines between nearby particles
+    colorMode(HSB, 360, 100, 100, 255);
+    stroke(220, 60, 70, 30); // subtle cyan
+    strokeWeight(0.5);
+
+    for (let i = 0; i < this.particles.length; i++) {
+      for (let j = i + 1; j < this.particles.length; j++) {
+        const p1 = this.particles[i];
+        const p2 = this.particles[j];
+        const particleDistance = dist(p1.x, p1.y, p2.x, p2.y);
+
+        if (particleDistance < 100 + amp * 50) {
+          const alpha = map(particleDistance, 0, 150, 50, 0) * (1 + amp);
+          stroke(220, 60, 70, alpha);
+          line(p1.x, p1.y, p2.x, p2.y);
+        }
+      }
+    }
+
+    pop();
+  }
+}
+
+// Create global instance
+const visualSystem = new VisualSystem();

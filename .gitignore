@@ -1,0 +1,29 @@
+# IDE and editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Node modules (if using npm in future)
+node_modules/
+npm-debug.log
+package-lock.json
+
+# Build and dist
+dist/
+build/
+*.min.js
+*.min.css
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+.env.local

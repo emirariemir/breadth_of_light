@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breath of Light</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- p5.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <!-- Tone.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  </head>
+  <body>
+    <div id="startOverlay" class="overlay">
+      <div class="overlay-content">
+        <h1>Breath of Light</h1>
+        <p>An interactive audiovisual experience</p>
+        <p class="instructions">Interact with sound, touch, and movement</p>
+        <button id="startBtn" class="start-btn">Click to Start</button>
+      </div>
+    </div>
+
+    <div id="controls" class="controls hidden">
+      <button id="toggleMic" class="control-btn">🎙️ Microphone</button>
+      <span id="micStatus" class="status">Off</span>
+    </div>
+
+    <div id="info" class="info hidden">
+      <p>🖱️ Move mouse • 📱 Touch to interact • 🎙️ Microphone on</p>
+    </div>
+
+    <script src="js/inputController.js"></script>
+    <script src="js/visualSystem.js"></script>
+    <script src="js/audioSystem.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
