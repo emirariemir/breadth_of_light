@@ -10,7 +10,7 @@ An interactive audiovisual experience that explores how sound, movement, and tou
 
 - ✨ Fullscreen particle-based visuals with glow effects
 - 🎙️ Real-time microphone reactivity
-- 🖱️ Mouse and touch interaction with particle attraction/repulsion
+- 🖱️ Mouse and touch interaction with cursor-following particle motion
 - 🎵 Ambient reactive audio (Tone.js)
 - 🎨 Smooth color and motion transitions
 - 📱 Responsive design for desktop browsers
@@ -26,10 +26,9 @@ An interactive audiovisual experience that explores how sound, movement, and tou
 
 ### Interaction Methods
 
-- **Mouse/Touch**: Move your pointer to create vortex effects in the particle field
+- **Mouse/Touch**: Move your pointer to steer the particle swarm across the screen
 - **Microphone**: Speak or make noise to increase brightness, particle size, and audio intensity
-- **Click/Press**: Hold your button to reverse the particle attraction (repulsion mode)
-- **Movement Speed**: Fast movements create burst effects in the audio
+- **Movement + Loudness**: Louder input gives the particles more lift and momentum as they follow your cursor
 
 ### Controls
 
@@ -91,8 +90,8 @@ The visual system features:
 **Mappings:**
 
 - Microphone loudness → Particle size and brightness
-- Mouse position → Particle attraction/repulsion
-- Click/touch → Reverses attraction polarity
+- Mouse position → Particle steering and flock direction
+- Microphone loudness + movement → Stronger lift, spread, and follow energy
 - Particle velocity → Visual feedback
 
 ## Browser Compatibility

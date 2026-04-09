@@ -4,12 +4,11 @@
  */
 class InputController {
   constructor() {
-    this.mouseX = 0;
-    this.mouseY = 0;
-    this.prevMouseX = 0;
-    this.prevMouseY = 0;
+    this.mouseX = window.innerWidth * 0.5;
+    this.mouseY = window.innerHeight * 0.5;
+    this.prevMouseX = this.mouseX;
+    this.prevMouseY = this.mouseY;
     this.pointerVelocity = 0;
-    this.isPressed = false;
 
     this.micLevel = 0;
     this.smoothedMicLevel = 0;
@@ -34,42 +33,56 @@ class InputController {
    */
   setupPointerListeners() {
     document.addEventListener("mousemove", (e) => {
-      this.prevMouseX = this.mouseX;
-      this.prevMouseY = this.mouseY;
-      this.mouseX = e.clientX;
-      this.mouseY = e.clientY;
-      this.updatePointerVelocity();
+      this.setPointerPosition(e.clientX, e.clientY);
     });
 
     document.addEventListener(
       "touchmove",
       (e) => {
         if (e.touches.length > 0) {
-          this.prevMouseX = this.mouseX;
-          this.prevMouseY = this.mouseY;
-          this.mouseX = e.touches[0].clientX;
-          this.mouseY = e.touches[0].clientY;
-          this.updatePointerVelocity();
+          this.setPointerPosition(e.touches[0].clientX, e.touches[0].clientY);
         }
       },
       { passive: true },
     );
 
-    document.addEventListener("mousedown", () => {
-      this.isPressed = true;
-    });
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length > 0) {
+          this.setPointerPosition(
+            e.touches[0].clientX,
+            e.touches[0].clientY,
+            false,
+          );
+        }
+      },
+      { passive: true },
+    );
 
-    document.addEventListener("mouseup", () => {
-      this.isPressed = false;
+    window.addEventListener("resize", () => {
+      this.mouseX = constrain(this.mouseX, 0, window.innerWidth);
+      this.mouseY = constrain(this.mouseY, 0, window.innerHeight);
+      this.prevMouseX = this.mouseX;
+      this.prevMouseY = this.mouseY;
     });
+  }
 
-    document.addEventListener("touchstart", () => {
-      this.isPressed = true;
-    });
+  /**
+   * Update pointer position and optionally track its movement speed
+   */
+  setPointerPosition(x, y, trackVelocity = true) {
+    this.prevMouseX = this.mouseX;
+    this.prevMouseY = this.mouseY;
+    this.mouseX = x;
+    this.mouseY = y;
 
-    document.addEventListener("touchend", () => {
-      this.isPressed = false;
-    });
+    if (trackVelocity) {
+      this.updatePointerVelocity();
+      return;
+    }
+
+    this.pointerVelocity = 0;
   }
 
   /**
@@ -176,13 +189,17 @@ class InputController {
    */
   getState() {
     this.updateMicLevel();
+    this.pointerVelocity *= 0.82;
+
+    if (this.pointerVelocity < 0.01) {
+      this.pointerVelocity = 0;
+    }
 
     return {
       mouseX: this.mouseX,
       mouseY: this.mouseY,
       pointerNorm: this.getPointerNorm(),
       pointerVelocity: this.pointerVelocity,
-      isPressed: this.isPressed,
       micLevel: this.smoothedMicLevel,
       micEnabled: this.micEnabled,
       handEnabled: this.handEnabled,

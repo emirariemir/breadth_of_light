@@ -110,7 +110,6 @@ function draw() {
     pointerY: inputState.mouseY,
     pointerNorm: inputState.pointerNorm,
     pointerVelocity: inputState.pointerVelocity,
-    isPressed: inputState.isPressed,
     time: (frameCount * deltaTime) / 1000,
   };
 

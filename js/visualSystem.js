@@ -21,8 +21,7 @@ class Particle {
   }
 
   update(globalParams) {
-    const { amp, pointerX, pointerY, pointerVelocity, isPressed } =
-      globalParams;
+    const { amp, pointerX, pointerY, pointerVelocity } = globalParams;
     const voiceDrive = pow(constrain(amp, 0, 1), 1.8);
 
     // Base drift using perlin noise
@@ -39,12 +38,26 @@ class Particle {
     const dx = pointerX - this.x;
     const dy = pointerY - this.y;
     const distance = Math.sqrt(dx * dx + dy * dy);
-    const maxDist = 300;
+    const maxDist = 340;
 
     if (distance > 0 && distance < maxDist) {
-      const force = (1 - distance / maxDist) * (isPressed ? -0.3 : 0.2);
-      this.vx += (dx / distance) * force * pointerVelocity * 0.02;
-      this.vy += (dy / distance) * force * pointerVelocity * 0.02;
+      const distanceFalloff = 1 - distance / maxDist;
+      const followForce = distanceFalloff * (0.045 + voiceDrive * 0.24);
+      const motionBoost =
+        distanceFalloff *
+        min(pointerVelocity, 80) *
+        (0.001 + voiceDrive * 0.0025);
+      const orbitForce =
+        distanceFalloff *
+        min(pointerVelocity, 80) *
+        (0.0008 + voiceDrive * 0.0012);
+
+      this.vx += (dx / distance) * (followForce + motionBoost);
+      this.vy += (dy / distance) * (followForce + motionBoost);
+
+      // Cursor motion adds a slight spiral so loud movement feels airborne, not rigid.
+      this.vx += (-dy / distance) * orbitForce;
+      this.vy += (dx / distance) * orbitForce;
 
       // Color shift toward pointer
       this.hue += ((pointerX / width) * 60 - this.hue) * 0.05;
@@ -141,7 +154,7 @@ class VisualSystem {
   }
 
   update(globalParams) {
-    const { amp } = globalParams;
+    const { amp, pointerX, pointerY } = globalParams;
     const voiceDrive = pow(constrain(amp, 0, 1), 1.5);
 
     // Update existing particles
@@ -157,9 +170,9 @@ class VisualSystem {
     for (let i = 0; i < newParticleCount; i++) {
       if (this.particles.length < this.particleCount * 1.5) {
         const angle = random(TWO_PI);
-        const distance = random(50, 200);
-        const x = width / 2 + cos(angle) * distance;
-        const y = height / 2 + sin(angle) * distance;
+        const distance = random(30, 160);
+        const x = constrain(pointerX + cos(angle) * distance, 0, width);
+        const y = constrain(pointerY + sin(angle) * distance, 0, height);
         this.particles.push(new Particle(x, y));
       }
     }
