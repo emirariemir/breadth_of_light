@@ -13,10 +13,14 @@ class InputController {
 
     this.micLevel = 0;
     this.smoothedMicLevel = 0;
-    this.micSmoothFactor = 0.15;
+    this.micAttackFactor = 0.35;
+    this.micReleaseFactor = 0.08;
+    this.micNoiseFloor = 0.015;
+    this.micMaxRms = 0.18;
     this.micEnabled = false;
     this.micStream = null;
     this.analyser = null;
+    this.timeDomainData = null;
 
     this.handX = 0;
     this.handY = 0;
@@ -97,6 +101,8 @@ class InputController {
       const source = audioContext.createMediaStreamSource(stream);
       this.analyser = audioContext.createAnalyser();
       this.analyser.fftSize = 1024;
+      this.analyser.smoothingTimeConstant = 0.2;
+      this.timeDomainData = new Uint8Array(this.analyser.fftSize);
       source.connect(this.analyser);
 
       this.micEnabled = true;
@@ -127,20 +133,32 @@ class InputController {
   updateMicLevel() {
     if (!this.micEnabled || !this.analyser) return;
 
-    const dataArray = new Uint8Array(this.analyser.frequencyBinCount);
-    this.analyser.getByteFrequencyData(dataArray);
+    this.analyser.getByteTimeDomainData(this.timeDomainData);
 
-    // Calculate average level
-    let sum = 0;
-    for (let i = 0; i < dataArray.length; i++) {
-      sum += dataArray[i];
+    let sumSquares = 0;
+    for (let i = 0; i < this.timeDomainData.length; i++) {
+      const centeredSample = (this.timeDomainData[i] - 128) / 128;
+      sumSquares += centeredSample * centeredSample;
     }
-    this.micLevel = sum / dataArray.length / 255;
+    const rms = Math.sqrt(sumSquares / this.timeDomainData.length);
+    const gatedLevel = max(0, rms - this.micNoiseFloor);
+    const normalizedLevel = constrain(
+      gatedLevel / (this.micMaxRms - this.micNoiseFloor),
+      0,
+      1,
+    );
 
-    // Smooth the level
+    // A gentle boost makes normal speaking more visible without making silence noisy.
+    this.micLevel = Math.pow(normalizedLevel, 0.75);
+
+    // Fast attack, slower release keeps speech reactive while avoiding jitter.
+    const smoothingFactor =
+      this.micLevel > this.smoothedMicLevel
+        ? this.micAttackFactor
+        : this.micReleaseFactor;
     this.smoothedMicLevel =
-      this.smoothedMicLevel * (1 - this.micSmoothFactor) +
-      this.micLevel * this.micSmoothFactor;
+      this.smoothedMicLevel * (1 - smoothingFactor) +
+      this.micLevel * smoothingFactor;
   }
 
   /**

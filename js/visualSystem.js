@@ -23,13 +23,17 @@ class Particle {
   update(globalParams) {
     const { amp, pointerX, pointerY, pointerVelocity, isPressed } =
       globalParams;
+    const voiceDrive = pow(constrain(amp, 0, 1), 1.8);
 
     // Base drift using perlin noise
+    const idleDrift = 0.015;
+    const voiceDriftBoost = 0.22;
     this.vx +=
-      (noise(this.x * 0.001, this.age * 0.01, this.noiseOffset) - 0.5) * 0.1;
+      (noise(this.x * 0.001, this.age * 0.01, this.noiseOffset) - 0.5) *
+      (idleDrift + voiceDrive * voiceDriftBoost);
     this.vy +=
       (noise(this.y * 0.001, this.age * 0.01, this.noiseOffset + 100) - 0.5) *
-      0.1;
+      (idleDrift + voiceDrive * voiceDriftBoost);
 
     // Pointer influence
     const dx = pointerX - this.x;
@@ -49,11 +53,28 @@ class Particle {
     // Microphone influence
     this.maxSize = 2 + amp * 6;
     this.maxOpacity = 100 + amp * 150;
-    this.vy -= amp * 0.15; // rise with sound
+    this.vy -= 0.01 + voiceDrive * 0.35;
 
-    // Damping
-    this.vx *= 0.98;
-    this.vy *= 0.98;
+    // Louder input injects turbulent motion instead of only nudging particles upward.
+    const turbulenceAngle =
+      noise(this.noiseOffset, this.age * 0.4, amp * 2) * TWO_PI * 4;
+    const turbulenceForce = voiceDrive * 0.7;
+    this.vx += cos(turbulenceAngle) * turbulenceForce;
+    this.vy += sin(turbulenceAngle) * turbulenceForce;
+
+    // Silence should feel calm, while louder speech keeps more momentum alive.
+    const damping = lerp(0.86, 0.96, constrain(amp, 0, 1));
+    this.vx *= damping;
+    this.vy *= damping;
+
+    // Cap the particle speed so idle motion stays slow and loud input can stretch much further.
+    const maxSpeed = lerp(0.35, 7.5, voiceDrive);
+    const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+    if (speed > maxSpeed && speed > 0) {
+      const speedScale = maxSpeed / speed;
+      this.vx *= speedScale;
+      this.vy *= speedScale;
+    }
 
     // Position update
     this.x += this.vx;
@@ -121,6 +142,7 @@ class VisualSystem {
 
   update(globalParams) {
     const { amp } = globalParams;
+    const voiceDrive = pow(constrain(amp, 0, 1), 1.5);
 
     // Update existing particles
     for (let particle of this.particles) {
@@ -131,7 +153,7 @@ class VisualSystem {
     this.particles = this.particles.filter((p) => p.isAlive());
 
     // Add new particles based on activity
-    const newParticleCount = max(5, floor(amp * 15));
+    const newParticleCount = max(3, floor(2 + voiceDrive * 18));
     for (let i = 0; i < newParticleCount; i++) {
       if (this.particles.length < this.particleCount * 1.5) {
         const angle = random(TWO_PI);
